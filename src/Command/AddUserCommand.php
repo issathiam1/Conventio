@@ -72,6 +72,7 @@ class AddUserCommand extends Command
                 if ($input->getOption('role')) {
                     $user->setRoles($input->getOption('role'));
                 }
+                
                 // Save the user entity, e.g. using Doctrine's EntityManager
                 $this->entityManager->persist($user);
                 $this->entityManager->flush();

@@ -12,6 +12,16 @@
     </head>
     <body>
 
+        {# Messages flash (succès, erreur, etc.) #}
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
             <div class="container">
                 <a class="navbar-brand fw-semibold" href="{{ path('app_home') }}">
@@ -38,6 +48,17 @@
                         {% if app.user %}
                             <li class="nav-item">
                                 <span class="nav-link text-secondary small">{{ app.user.userIdentifier }}</span>
+                            </li>
+                            <li class="nav-item">
+                                {% if app.user.googleAuthenticatorSecret %}
+                                    <a class="btn btn-warning btn-sm" href="{{ path('app_disable_2fa') }}">
+                                        <i class="bi bi-shield-slash"></i> Désactiver 2FA
+                                    </a>
+                                {% else %}
+                                    <a class="btn btn-success btn-sm" href="{{ path('app_enable2_f_a') }}">
+                                        <i class="bi bi-shield-check"></i> Activer 2FA
+                                    </a>
+                                {% endif %}
                             </li>
                             <li class="nav-item">
                                 <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}">Déconnexion</a>
