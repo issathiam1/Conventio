@@ -42,9 +42,11 @@ security:
         - { path: ^/logout, role: PUBLIC_ACCESS }
         # This ensures that the form can only be accessed when two-factor authentication is in progress.
         - { path: ^/2fa, role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
-        # Inscription et vérification d'email accessibles sans être connecté
+        # Inscription, vérification d'email et réinitialisation de mot de passe
+        # accessibles sans être connecté
         - { path: ^/register, roles: PUBLIC_ACCESS }
         - { path: ^/verify/email, roles: PUBLIC_ACCESS }
+        - { path: ^/reset-password, roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }
 
 

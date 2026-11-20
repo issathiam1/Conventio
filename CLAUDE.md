@@ -27,7 +27,7 @@ symfony server:start -d
 
 ## Docker
 
-`compose.yaml` provides PostgreSQL 16. `compose.override.yaml` adds Mailpit (SMTP on port 1025, UI on port 8025).
+`compose.yaml.old` provides PostgreSQL 16. `compose.override.yaml.old` adds Mailpit (SMTP on port 1025, UI on port 8025).
 
 Default DB credentials: `app:!ChangeMe!@localhost:5432/app`
 
