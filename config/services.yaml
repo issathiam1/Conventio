@@ -17,10 +17,7 @@ services:
         resource: '../src/'
 
     # YouTrust Service configuration
-    App\Service\YouTrustService:
-        arguments:
-            $apiUrl: '%env(YOUTRUST_API_URL)%'
-            $apiToken: '%env(YOUSIGN_SANDBOX_API_KEY)%'
+    App\Service\YouTrustService: ~
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
