@@ -61,6 +61,11 @@
                                 {% endif %}
                             </li>
                             <li class="nav-item">
+                                <a class="btn btn-outline-light btn-sm" href="{{ path('app_account_change_password') }}">
+                                    <i class="bi bi-key"></i> Mon compte
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}">Déconnexion</a>
                             </li>
                         {% else %}
