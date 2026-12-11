@@ -10,13 +10,13 @@ use Symfony\Component\Routing\Attribute\Route;
 class TestController extends AbstractController
 {
     #[Route('/pdf/from-docx', name: 'app_pdf_docx')]
-    public function convertDocx(GotenbergPdfInterface $gotenberg): Response
+    public function yourControllerMethod(GotenbergPdfInterface $gotenberg): Response
     {
-        $cheminDocx = $this->getParameter('kernel.project_dir') . '/Convention-template-fr.docx';
-
         return $gotenberg->office()
-            ->files($cheminDocx)
+            ->files('Convention-template-fr.docx')
             ->generate()
-            ->stream();
+            ->stream() // will return directly a stream response
+            ;
     }
+
 }
