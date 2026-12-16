@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublié{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center mt-5">
+            <div class="col-sm-8 col-md-6 col-lg-5">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-4 text-center fw-bold">Réinitialiser votre mot de passe</h1>
+
+                        {% for flash_error in app.flashes('reset_password_error') %}
+                            <div class="alert alert-danger py-2 small" role="alert">{{ flash_error }}</div>
+                        {% endfor %}
+
+                        <p class="text-secondary small">
+                            Saisissez votre adresse e-mail : vous recevrez un lien pour définir un nouveau mot de passe.
+                        </p>
+
+                        {{ form_start(requestForm) }}
+                            <div class="mb-3">
+                                {{ form_row(requestForm.email, {
+                                    label_attr: { class: 'form-label small fw-semibold' },
+                                    attr: { class: 'form-control' }
+                                }) }}
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-primary">Envoyer le lien</button>
+                            </div>
+                        {{ form_end(requestForm) }}
+
+                        <div class="text-center mt-3">
+                            <a href="{{ path('app_login') }}" class="small text-decoration-none">Retour à la connexion</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Configuration 2FA{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="max-width: 560px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h1 class="h5 mb-0 fw-bold"><i class="bi bi-shield-check"></i> Activer la double authentification (2FA)</h1>
+        </div>
+        <div class="card-body">
+            <p>Scannez ce code QR avec votre application d'authentification<br>
+               <span class="text-muted small">(Google Authenticator, Authy, Microsoft Authenticator…)</span></p>
+
+            <div class="text-center my-3" id="qrcode"></div>
+
+            <p class="mb-1 fw-bold">Ou saisissez ce code manuellement :</p>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control font-monospace" value="{{ secret }}" readonly
+                       onclick="this.select()">
+            </div>
+
+            <details class="mb-3">
+                <summary class="text-muted small">URI otpauth (avancé)</summary>
+                <code class="d-block text-break small mt-2">{{ otpauth_uri }}</code>
+            </details>
+
+            <button class="btn btn-primary"
+                    onclick="copyUri('{{ otpauth_uri|e('js') }}')">
+                Copier le lien otpauth
+            </button>
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">Terminé</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script>
+    (function () {
+        const uri = "{{ otpauth_uri|e('js') }}";
+        QRCode.toCanvas(document.getElementById('qrcode'), uri, { width: 220 }, function (err) {
+            if (err) console.error(err);
+        });
+    })();
+    function copyUri(uri) {
+        navigator.clipboard.writeText(uri);
+    }
+</script>
+{% endblock %}
