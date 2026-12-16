@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mot de passe{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center mt-5">
+            <div class="col-sm-8 col-md-6 col-lg-5">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-4 text-center fw-bold">Définir un nouveau mot de passe</h1>
+
+                        {% for flash_error in app.flashes('reset_password_error') %}
+                            <div class="alert alert-danger py-2 small" role="alert">{{ flash_error }}</div>
+                        {% endfor %}
+
+                        {{ form_start(resetForm) }}
+                            <div class="mb-3">
+                                {{ form_row(resetForm.plainPassword.first, {
+                                    label_attr: { class: 'form-label small fw-semibold' },
+                                    attr: {
+                                        class: 'form-control',
+                                        'data-bs-toggle': 'password'
+                                    }
+                                }) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_row(resetForm.plainPassword.second, {
+                                    label_attr: { class: 'form-label small fw-semibold' },
+                                    attr: { class: 'form-control' }
+                                }) }}
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-primary">Changer le mot de passe</button>
+                            </div>
+                        {{ form_end(resetForm) }}
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

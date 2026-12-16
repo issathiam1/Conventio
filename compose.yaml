@@ -1,0 +1,8 @@
+
+services:
+###> sensiolabs/gotenberg-bundle ###
+  gotenberg:
+    image: 'gotenberg/gotenberg:8'
+    ports:
+      - "3000:3000"
+###< sensiolabs/gotenberg-bundle ###
